@@ -54,11 +54,9 @@
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        /* Top 4-color SHREEBOOKS identity bar */
         .sb-accent-bar {
             background: linear-gradient(90deg, #1D4ED8 0%, #1D4ED8 25%, #EF4444 25%, #EF4444 50%, #F59E0B 50%, #F59E0B 75%, #10B981 75%, #10B981 100%);
         }
-        /* Subtle pulse animation for floating WhatsApp button */
         @keyframes softPulse {
             0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
             50% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
@@ -80,7 +78,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
 
-                <!-- SHREEBOOKS Logo (White Background + Inline SVG Fallback) -->
+                <!-- SHREEBOOKS Logo -->
                 <a href="#home" class="flex items-center gap-3 group focus:outline-none bg-white py-1">
                     <img
                         src="logo.png"
@@ -88,7 +86,6 @@
                         class="h-12 md:h-14 w-auto object-contain"
                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                     >
-                    <!-- Inline SVG Fallback matching 4-color open book with SB & Rupee symbol -->
                     <div class="hidden flex items-center gap-2.5">
                         <svg viewBox="0 0 120 72" class="h-11 md:h-12 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SHREEBOOKS Logo">
                             <path d="M12 16 C12 12 16 10 22 11 L36 14 L36 52 L22 50 C16 49 12 46 12 42 Z" stroke="#EF4444" stroke-width="4" stroke-linejoin="round"/>
@@ -587,7 +584,7 @@
                     </a>
                 </div>
 
-                <!-- 6. Mobile App (Updated with Download APK shortcut) -->
+                <!-- 6. Mobile App -->
                 <div class="bg-gradient-to-br from-emerald-50/90 to-white rounded-2xl p-7 border border-emerald-200 shadow-card flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -625,7 +622,6 @@
     <section id="download" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200/70">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-gradient-to-br from-blue-700 via-brand-blue to-indigo-900 rounded-3xl p-7 sm:p-10 md:p-12 text-white shadow-2xl relative overflow-hidden">
-                <!-- Decorative Glow -->
                 <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
 
                 <div class="relative z-10 text-center max-w-3xl mx-auto mb-10">
@@ -643,12 +639,13 @@
                         Apne Windows PC ya Android Mobile par SHREEBOOKS download karein aur 2 minute me shuru karein.
                     </p>
 
-                    <!-- TWO DOWNLOAD BUTTONS: WINDOWS PC & ANDROID APK -->
+                    <!-- TWO DOWNLOAD BUTTONS (Trigger Lead Popup Before Download) -->
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <!-- 1. Windows PC Setup Link -->
-                        <a
+                        <button
                             id="download-btn"
-                            href="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.Setup.1.0.0.rar"
+                            type="button"
+                            data-type="Windows PC Setup"
+                            data-url="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.Setup.1.0.0.rar"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white hover:bg-blue-50 text-brand-blue font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl transition-all hover:scale-[1.02] active:scale-[0.99]"
                         >
                             <i class="fa-brands fa-windows text-xl"></i>
@@ -656,12 +653,13 @@
                                 <span class="block text-[11px] font-semibold text-slate-500">Windows 10 / 11</span>
                                 <span>Download PC Setup</span>
                             </div>
-                        </a>
+                        </button>
 
-                        <!-- 2. Android APK Link (GitHub Releases par upload karke exact file name yahan daalein) -->
-                        <a
+                        <button
                             id="download-apk-btn"
-                            href="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.apk"
+                            type="button"
+                            data-type="Android Mobile App (.apk)"
+                            data-url="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.apk"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-emerald-900/30 transition-all hover:scale-[1.02] active:scale-[0.99]"
                         >
                             <i class="fa-brands fa-android text-2xl"></i>
@@ -669,7 +667,7 @@
                                 <span class="block text-[11px] font-semibold text-emerald-100">Android Mobile</span>
                                 <span>Download App (.apk)</span>
                             </div>
-                        </a>
+                        </button>
                     </div>
 
                     <p class="text-xs text-blue-200 mt-4">
@@ -704,7 +702,6 @@
 
                 <!-- Installation Notes Grid: Windows SmartScreen + Android APK -->
                 <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Windows SmartScreen Box -->
                     <div class="bg-amber-300/20 border-2 border-amber-300/60 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
                             <i class="fa-solid fa-triangle-exclamation text-lg"></i>
@@ -715,7 +712,6 @@
                         </div>
                     </div>
 
-                    <!-- Android APK Install Guide Box -->
                     <div class="bg-emerald-400/20 border-2 border-emerald-300/60 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
                         <div class="w-10 h-10 rounded-xl bg-emerald-400 text-slate-900 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm">
                             <i class="fa-brands fa-android text-xl"></i>
@@ -950,28 +946,54 @@
         <span class="hidden sm:inline text-sm pr-1">WhatsApp Us</span>
     </a>
 
-    <!-- CUSTOM MODAL -->
-    <div id="download-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center">
-                        <i class="fa-solid fa-link text-lg"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-lg text-slate-900">GitHub Download Link</h3>
+    <!-- ========================================================= -->
+    <!-- DOWNLOAD LEAD CAPTURE POPUP MODAL                         -->
+    <!-- ========================================================= -->
+    <div id="download-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="closeDownloadModal()" aria-label="Close" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div id="modal-icon-box" class="w-12 h-12 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-2xl flex-shrink-0">
+                    <i id="modal-icon" class="fa-brands fa-windows"></i>
                 </div>
-                <button type="button" onclick="closeDownloadModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Free Trial Download</span>
+                    <h3 id="modal-title" class="font-heading font-extrabold text-lg text-slate-900 leading-tight">Windows PC Setup</h3>
+                </div>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                Live karne se pehle apne asli GitHub Releases file link se placeholder ko replace kar dein.
+
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                Apna Naam aur Mobile Number daalein — download turant shuru ho jayega. Installation me help ke liye humari team support karegi.
             </p>
-            <div class="flex items-center justify-end">
-                <button type="button" onclick="closeDownloadModal()" class="px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-blue-800 text-white text-sm font-semibold transition-colors">
-                    Samajh Gaya
+
+            <form id="lead-download-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="lead-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Your Name *</label>
+                    <input type="text" id="lead-name" required placeholder="e.g., Rajesh Patel" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition-all">
+                </div>
+
+                <div>
+                    <label for="lead-phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">WhatsApp / Mobile Number *</label>
+                    <input type="tel" id="lead-phone" required maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition-all">
+                </div>
+
+                <div id="lead-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i>
+                    <span id="lead-error-text">Kripya sahi details bharein.</span>
+                </div>
+
+                <button type="submit" id="lead-submit-btn" class="w-full inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-blue-800 text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-lg shadow-blue-600/20 transition-all">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <span>Start Download Now</span>
                 </button>
-            </div>
+            </form>
+
+            <p class="text-[11px] text-center text-slate-400 mt-3.5">
+                <i class="fa-solid fa-lock mr-1"></i> Aapka number safe hai, hum spam nahi karte.
+            </p>
         </div>
     </div>
 
@@ -985,6 +1007,12 @@
     <!-- VANILLA JAVASCRIPT                                        -->
     <!-- ========================================================= -->
     <script>
+        // ============================================================
+        // APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN:
+        // ============================================================
+        const GOOGLE_SHEET_URL = "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+
+        // Dynamic Copyright Year
         try {
             document.getElementById('current-year').textContent = new Date().getFullYear();
         } catch (err) {
@@ -1045,45 +1073,123 @@
             toastBox.classList.remove('hidden');
             setTimeout(() => {
                 toastBox.classList.add('hidden');
-            }, 3500);
+            }, 4000);
         }
 
-        // 4. Download Buttons Handler (PC Setup + Android APK)
+        // 4. Download Lead Capture Modal Logic (PC Setup + Android APK)
         const downloadBtn = document.getElementById('download-btn');
         const downloadApkBtn = document.getElementById('download-apk-btn');
         const downloadModal = document.getElementById('download-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalIcon = document.getElementById('modal-icon');
+        const modalIconBox = document.getElementById('modal-icon-box');
+        const leadForm = document.getElementById('lead-download-form');
+        const leadError = document.getElementById('lead-error');
+        const leadErrorText = document.getElementById('lead-error-text');
+        const leadSubmitBtn = document.getElementById('lead-submit-btn');
+
+        let selectedDownloadUrl = "";
+        let selectedDownloadType = "";
+
+        function openDownloadModal(type, url) {
+            selectedDownloadType = type;
+            selectedDownloadUrl = url;
+            modalTitle.textContent = type;
+
+            if (type.includes('Android')) {
+                modalIcon.className = 'fa-brands fa-android';
+                modalIconBox.className = 'w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl flex-shrink-0';
+                leadSubmitBtn.className = 'w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-lg shadow-emerald-600/20 transition-all';
+            } else {
+                modalIcon.className = 'fa-brands fa-windows';
+                modalIconBox.className = 'w-12 h-12 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-2xl flex-shrink-0';
+                leadSubmitBtn.className = 'w-full inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-blue-800 text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-lg shadow-blue-600/20 transition-all';
+            }
+
+            leadError.classList.add('hidden');
+            downloadModal.classList.remove('hidden');
+            document.getElementById('lead-name').focus();
+        }
 
         function closeDownloadModal() {
             if (downloadModal) downloadModal.classList.add('hidden');
         }
 
         if (downloadBtn) {
-            downloadBtn.addEventListener('click', (e) => {
-                const currentHref = downloadBtn.getAttribute('href') || '';
-                if (currentHref.includes('YOUR-USERNAME')) {
-                    e.preventDefault();
-                    if (downloadModal) downloadModal.classList.remove('hidden');
-                } else {
-                    showToast('SHREEBOOKS PC Setup download shuru ho gaya hai!');
-                }
+            downloadBtn.addEventListener('click', () => {
+                openDownloadModal(downloadBtn.dataset.type, downloadBtn.dataset.url);
             });
         }
 
         if (downloadApkBtn) {
-            downloadApkBtn.addEventListener('click', (e) => {
-                const currentHref = downloadApkBtn.getAttribute('href') || '';
-                if (currentHref.includes('YOUR-USERNAME')) {
-                    e.preventDefault();
-                    if (downloadModal) downloadModal.classList.remove('hidden');
-                } else {
-                    showToast('SHREEBOOKS Android App (.apk) download shuru ho gaya hai!');
-                }
+            downloadApkBtn.addEventListener('click', () => {
+                openDownloadModal(downloadApkBtn.dataset.type, downloadApkBtn.dataset.url);
             });
         }
 
         if (downloadModal) {
             downloadModal.addEventListener('click', (e) => {
                 if (e.target === downloadModal) closeDownloadModal();
+            });
+        }
+
+        // Handle Lead Form Submit -> Save to Google Sheet -> Trigger Download
+        if (leadForm) {
+            leadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('lead-name').value.trim();
+                const phone = document.getElementById('lead-phone').value.replace(/\D/g, '');
+
+                if (name.length < 2) {
+                    leadErrorText.textContent = 'Kripya apna sahi naam likhein.';
+                    leadError.classList.remove('hidden');
+                    return;
+                }
+
+                if (phone.length !== 10) {
+                    leadErrorText.textContent = 'Kripya 10-digit ka valid mobile number daalein.';
+                    leadError.classList.remove('hidden');
+                    return;
+                }
+
+                leadError.classList.add('hidden');
+                leadSubmitBtn.disabled = true;
+                leadSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Starting Download...</span>';
+
+                // Send data silently to Google Sheet in background
+                if (GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes('PASTE_YOUR')) {
+                    try {
+                        const formData = new URLSearchParams();
+                        formData.append('name', name);
+                        formData.append('phone', phone);
+                        formData.append('type', selectedDownloadType);
+
+                        fetch(GOOGLE_SHEET_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            body: formData
+                        });
+                    } catch (err) {
+                        console.error('Sheet sync error:', err);
+                    }
+                }
+
+                // Trigger file download after short delay
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.href = selectedDownloadUrl;
+                    link.setAttribute('download', '');
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    leadSubmitBtn.disabled = false;
+                    leadSubmitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i><span>Start Download Now</span>';
+                    leadForm.reset();
+                    closeDownloadModal();
+                    showToast(selectedDownloadType + ' download shuru ho gaya hai!');
+                }, 600);
             });
         }
 
