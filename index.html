@@ -639,38 +639,52 @@
                         Apne Windows PC ya Android Mobile par SHREEBOOKS download karein aur 2 minute me shuru karein.
                     </p>
 
-                    <!-- TWO DOWNLOAD BUTTONS (Trigger Lead Popup Before Download) -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <button
-                            id="download-btn"
-                            type="button"
-                            data-type="Windows PC Setup"
-                            data-url="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.Setup.1.0.0.rar"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white hover:bg-blue-50 text-brand-blue font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl transition-all hover:scale-[1.02] active:scale-[0.99]"
-                        >
-                            <i class="fa-brands fa-windows text-xl"></i>
-                            <div class="text-left leading-tight">
-                                <span class="block text-[11px] font-semibold text-slate-500">Windows 10 / 11</span>
-                                <span>Download PC Setup</span>
-                            </div>
-                        </button>
+                    <!-- TWO DOWNLOAD BUTTONS WITH LAST UPDATED TIME -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                        <!-- Windows PC Setup -->
+                        <div class="w-full sm:w-auto flex flex-col items-center">
+                            <button
+                                id="download-btn"
+                                type="button"
+                                data-type="Windows PC Setup"
+                                data-url="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.Setup.1.0.0.rar"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white hover:bg-blue-50 text-brand-blue font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl transition-all hover:scale-[1.02] active:scale-[0.99]"
+                            >
+                                <i class="fa-brands fa-windows text-xl"></i>
+                                <div class="text-left leading-tight">
+                                    <span class="block text-[11px] font-semibold text-slate-500">Windows 10 / 11</span>
+                                    <span>Download PC Setup</span>
+                                </div>
+                            </button>
+                            <span id="pc-last-updated" class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-blue-100 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
+                                <i class="fa-regular fa-clock text-blue-200"></i>
+                                <span>Last Updated: 30 Dec 2026</span>
+                            </span>
+                        </div>
 
-                        <button
-                            id="download-apk-btn"
-                            type="button"
-                            data-type="Android Mobile App (.apk)"
-                            data-url="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.apk"
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-emerald-900/30 transition-all hover:scale-[1.02] active:scale-[0.99]"
-                        >
-                            <i class="fa-brands fa-android text-2xl"></i>
-                            <div class="text-left leading-tight">
-                                <span class="block text-[11px] font-semibold text-emerald-100">Android Mobile</span>
-                                <span>Download App (.apk)</span>
-                            </div>
-                        </button>
+                        <!-- Android Mobile App (.apk) -->
+                        <div class="w-full sm:w-auto flex flex-col items-center">
+                            <button
+                                id="download-apk-btn"
+                                type="button"
+                                data-type="Android Mobile App (.apk)"
+                                data-url="https://github.com/vinaykapadia25-sketch/shreebooks/releases/download/v1.0/ShreeBooks.apk"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-emerald-900/30 transition-all hover:scale-[1.02] active:scale-[0.99]"
+                            >
+                                <i class="fa-brands fa-android text-2xl"></i>
+                                <div class="text-left leading-tight">
+                                    <span class="block text-[11px] font-semibold text-emerald-100">Android Mobile</span>
+                                    <span>Download App (.apk)</span>
+                                </div>
+                            </button>
+                            <span id="apk-last-updated" class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-100 bg-emerald-500/20 border border-emerald-300/30 px-3 py-1 rounded-full">
+                                <i class="fa-regular fa-clock text-emerald-200"></i>
+                                <span>Last Updated: 30 Dec 2026</span>
+                            </span>
+                        </div>
                     </div>
 
-                    <p class="text-xs text-blue-200 mt-4">
+                    <p class="text-xs text-blue-200 mt-5">
                         <i class="fa-solid fa-shield-check mr-1"></i> Official Safe Downloads • Direct Fast Link
                     </p>
                 </div>
@@ -1019,6 +1033,42 @@
             console.error('Year update error:', err);
         }
 
+        // Auto-fetch Last Updated Dates from GitHub Release v1.0
+        async function loadReleaseDates() {
+            const apiUrl = "https://api.github.com/repos/vinaykapadia25-sketch/shreebooks/releases/tags/v1.0";
+            try {
+                const res = await fetch(apiUrl);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data.assets || !Array.isArray(data.assets)) return;
+
+                const formatDate = (isoString) => {
+                    const d = new Date(isoString);
+                    return d.toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric'
+                    });
+                };
+
+                const pcAsset = data.assets.find(a => a.name.toLowerCase().includes('.rar') || a.name.toLowerCase().includes('.zip') || a.name.toLowerCase().includes('.exe'));
+                const apkAsset = data.assets.find(a => a.name.toLowerCase().includes('.apk'));
+
+                if (pcAsset && pcAsset.updated_at) {
+                    const pcEl = document.getElementById('pc-last-updated');
+                    if (pcEl) pcEl.innerHTML = `<i class="fa-regular fa-clock text-blue-200"></i><span>Last Updated: ${formatDate(pcAsset.updated_at)}</span>`;
+                }
+
+                if (apkAsset && apkAsset.updated_at) {
+                    const apkEl = document.getElementById('apk-last-updated');
+                    if (apkEl) apkEl.innerHTML = `<i class="fa-regular fa-clock text-emerald-200"></i><span>Last Updated: ${formatDate(apkAsset.updated_at)}</span>`;
+                }
+            } catch (err) {
+                console.log('Release date fetch skipped:', err);
+            }
+        }
+        loadReleaseDates();
+
         // 1. Mobile Navigation Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -1076,8 +1126,7 @@
             }, 4000);
         }
 
-        // 4. Download Lead Capture Modal Logic (PC Setup + Android APK)
-// 4. Download Lead Capture Modal Logic (PC Setup + Android APK + localStorage)
+        // 4. Download Lead Capture Modal Logic (PC Setup + Android APK + localStorage)
         const downloadBtn = document.getElementById('download-btn');
         const downloadApkBtn = document.getElementById('download-apk-btn');
         const downloadModal = document.getElementById('download-modal');
@@ -1214,6 +1263,7 @@
                 }, 600);
             });
         }
+
         // 5. WhatsApp Demo Request Form Submission
         const demoForm = document.getElementById('demo-form');
         const formError = document.getElementById('form-error');
